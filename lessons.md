@@ -24,6 +24,13 @@
 * Interoperability Java <> Kotlin supported by JVM.
 * Distinguish between Programming Language `<versus>` VM
 * [CLASSPATH](https://kotlinlang.org/docs/compiler-reference.html#kotlin-jvm-compiler-options)
+* Managed Runtime:
+  * Software components = bytecodes + metadata
+  * Portability - Compile once and run everywhere.
+  * Jitter - Just-in-time compiler
+  * Safety - NO invalid memory accesses
+  * GC - Garbage Collector.
+  * ClassLoader and CLASSPATH - dynamic and lazy load.
 
 ## <a name="aula-02">Lesson 02 - Components and Metadata</a>
 

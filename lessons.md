@@ -21,16 +21,18 @@
 * Examples of languages targeting JVM: Java, kotlin, Scala, Clojure.
 * Examples of languages targeting Node: JavaScript, TypeScript, Kotlin.
 * Java syntax similar to C and C++.
-* Interoperability Java <> Kotlin supported by JVM.
 * Distinguish between Programming Language `<versus>` VM
-* [CLASSPATH](https://kotlinlang.org/docs/compiler-reference.html#kotlin-jvm-compiler-options)
 * Managed Runtime:
-  * Software components = bytecodes + metadata
+  * Software components = Metadata + IR (_intermediate representation_) (e.g. bytecodes)
   * Portability - Compile once and run everywhere.
   * Jitter - Just-in-time compiler
   * Safety - NO invalid memory accesses
   * GC - Garbage Collector.
   * ClassLoader and CLASSPATH - dynamic and lazy load.
+* [CLASSPATH](https://kotlinlang.org/docs/compiler-reference.html#kotlin-jvm-compiler-options)
+* Interoperability Java <> Kotlin supported by JVM.
+* Using `javap -c -p Point.class` to inspect metadata and bytecodes definition of data class `Point`
+  * Kotlin properties  `x`, `y` and `module` map to methods `getX()`, `getY()` and `getModule()`.
 
 ## <a name="aula-02">Lesson 02 - Components and Metadata</a>
 

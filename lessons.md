@@ -1,7 +1,8 @@
 **Lessons:**
 * _07-03-2022_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
-* _11-03-2022_ - [Lesson 02 - Components and Metadata](#aula-02)
-* _11-03-2022_ - [Lesson 03 - Programming with Metadata](#aula-03)
+* _08-03-2022_ - [Lesson 02 - Kotlin Type System](#aula-03)
+* _08-03-2022_ - [Lesson 03 - Components and Metadata](#aula-03)
+* _11-03-2022_ - [Lesson 04 - Programming with Metadata](#aula-04)
 
 ---
 
@@ -34,7 +35,28 @@
 * Using `javap -c -p Point.class` to inspect metadata and bytecodes definition of data class `Point`
   * Kotlin properties  `x`, `y` and `module` map to methods `getX()`, `getY()` and `getModule()`.
 
-## <a name="aula-02">Lesson 02 - Components and Metadata</a>
+## <a name="aula-02">Lesson 02 - Kotlin Type System</a>
+
+* **Type System** - Set of rules and principles that specify how types are defined and behavor.
+* **Types** are defined through **Classes** or **Interfaces**
+  * On JVM types are defined through Classes.
+* Classes have **Members**.
+* **Members** in JVM may be **Fields** or **Functions** (aka as _methods_).
+* **Members** in Kotlin may be **Properties** or **Functions**.
+* There are NO **Properties** at JVM level.
+* A Kotlin property may generate: 
+  * Backing field -- accessed with `getfield` bytecode.
+  * Getter, i.e. function `get...` -- called with `invoke...` bytecode.
+  * Setter, i.e. function `set...` (if defined with `var`).
+* Kotlin `val` `<=>` Java `final`.
+* `Any` `<=>` Java `Object`, which is the base class of all classes.
+* Implicit call to base constructor `...: Any()`:
+  * bytecodes: `invokespecial Object.<init>()`
+* `new` in Java and `new` in _bytecodes_.
+* `new` is implicit in Kotlin.
+
+
+## <a name="aula-03">Lesson 03 - Components and Metadata</a>
 
 * **Component** - Reusable software unit, with:
   * IR - code in _intermediate representation_ (e.g. bytecodes, IL, other)
@@ -63,7 +85,7 @@
   * **Dynamic link** - `Point.class` on `App` compilation + link at runtime.
   * **Lazy Load** - `Point.class` is loaded only when needed 
 
-## <a name="aula-03">Lesson 03 -  Programming with Metadata</a>
+## <a name="aula-04">Lesson 04 -  Programming with Metadata</a>
 
 * Using Java disassemble tool: `javap -c ...`
 * Highlight **metadata** and intermediate representation (bytecode or IL)

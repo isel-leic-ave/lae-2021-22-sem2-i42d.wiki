@@ -37,7 +37,7 @@
 
 ## <a name="aula-02">Lesson 02 - Kotlin Type System</a>
 
-* **Type System** - Set of rules and principles that specify how types are defined and behavor.
+* **Type System** - Set of rules and principles that specify how types are defined and behavior.
 * **Types** are defined through **Classes** or **Interfaces**
   * On JVM types are defined through Classes.
 * Classes have **Members**.

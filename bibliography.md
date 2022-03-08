@@ -1,10 +1,10 @@
 # Bibliography
 
-[The Well-Grounded Java Developer, Second Edition](https://www.manning.com/books/the-well-grounded-java-developer-second-edition)
+[The Well-Grounded Java Developer, Second Edition](https://www.manning.com/books/the-well-grounded-java-developer-second-edition), Benjamin Evans, Jason Clark, and Martijn Verburg, 2022, ISBN 9781617298875
 
 Complementary documentation:
 * [Kotlin Type System](https://kotlinlang.org/spec/type-system.html)
-* [Kotlin Type Reflection](https://kotlinlang.org/docs/reflection.html)
+* [Kotlin Reflection API](https://kotlinlang.org/docs/reflection.html)
 * [Annotations](https://kotlinlang.org/docs/annotations.html#java-annotations)
 * [JMH](https://github.com/openjdk/jmh) - Java Microbenchmark Harness
 * [JavaPoet](https://github.com/square/javapoet)

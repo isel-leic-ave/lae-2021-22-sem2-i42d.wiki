@@ -4,19 +4,59 @@ Share your code with user `fmcarvalho` in a private Github repository named `ise
 
 Implement the `Point.java` (equivalent to `Point.kt`) and use it in an `App.kt` program.
 
-## Homework 02 - Reflection
+## Homework 02 - Kotlin Type System and Java interoperability (_8-3-2022_)
 
-Create a console application that prints the names of all types and their members names contained in `https://repo1.maven.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.jardll`.
+Consider the following definition of `Point` class and its client application `App`, both in Kotlin. Build, run `AppKt.class` and check its output.
 
-## Homework 03 - Reflection
+Then, without changing any code of `App.kt`, replace the `Point.kt` with a new equivalent implementation of `Point.java` in Java, which maintains the same output when running `AppKt.class`.
+
+<table>
+<tr>
+<td>
+
+```kotlin
+data class Point(val x: Int, val y: Int) {
+    fun distance(other: Point = Point(0,0)) : Double {
+        val dX = x - other.x
+        val dY = y - other.y
+        return sqrt((dX*dX + dY*dY).toDouble())
+    }
+}
+```
+
+</td>
+<td>
+
+```kotlin
+fun main() {
+    val p1 = Point(5, 7)
+    val p2 = Point(3, 9)
+    println("Distance $p1 to $p2 = ${p1.distance(p2)}")
+    println("Distance $p1 to (0,0) = ${p1.distance()}")
+}
+```
+
+</td>
+</tr>
+</table>
+
+***
+
+***
+
+## Homework ...  - Reflection
+
+Create a console application that prints the names of all types and their members names contained in `https://repo1.maven.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.jard`.
+
+## Homework  ... - Reflection
 
 Modify the `Logger` from lesson 5 to present only information of members annotated with `ToLog` _custom attribute_.
 
-## Homework 04 - Reflection
+## Homework  ...  - Reflection
 
 Modify the `Logger` from lesson 6 to present the `label` annotated in `ToLog` _custom attribute_ (if exists).
 
-## Homework 05 - Reflection
+## Homework  ... - Reflection
 
 No exemplo dado neste exercício considere as classes `Student` e `School`
 definidas por:
@@ -66,7 +106,7 @@ IEquality eq2 = new Equality(typeof(Student), "Nr", "Nationality");
 bool res2 = eq2.AreEqual(s1, s2); // res2 = true se s1 e s2 tiverem o mesmo Nr e Nationality
 ```
 
-## Homework 06 - Reflection and Annotations
+## Homework  ...  - Reflection and Annotations
 
 No exemplo dado neste exercício considere a classe `Student` definida por:
 
@@ -100,7 +140,7 @@ int res1 = cmp.Compare(s1, s2); // res < 0 porque têm a mesma nationality e 120
 int res2 = cmp.Compare(s2, s3); // res > 0 porque “pt” é maior que “en”
 ```
 
-## Homework 07 - Reflection and Annotations
+## Homework  ...  - Reflection and Annotations
 
 Na continuação do exercício anterior implemente uma nova classe `Comparator`
 que usa como critério de comparação os valores dos **campos** que

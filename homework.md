@@ -46,7 +46,7 @@ fun main() {
 
 ## Homework ...  - Reflection
 
-Create a console application that prints the names of all types and their members names contained in `https://repo1.maven.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.jard`.
+Create a console application that prints the names of all types and their members names contained in `https://repo1.maven.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.jar`.
 
 ## Homework  ... - Reflection
 

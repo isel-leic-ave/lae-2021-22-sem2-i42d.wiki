@@ -40,6 +40,16 @@ fun main() {
 </tr>
 </table>
 
+## Homework 03 - Kotlin Reflection (_14-3-2022_)
+
+Implement a `fun inspectKlass(klass: KClass<*>)` that prints the qualified name of `klass`
+followed by its properties and member functions.
+
+1. For each function it should print its return type and parameters.
+
+2. For each parameterless function it should present its invocation result through `call()`. For functions requiring a target instance (i.e. `this`) you should create an object with `createInstance()` of `KClass` and pass it to `call()`.
+
+
 ***
 
 ***

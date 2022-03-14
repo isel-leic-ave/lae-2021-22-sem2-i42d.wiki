@@ -37,7 +37,7 @@
 
 ## <a name="aula-02">Lesson 02 - Kotlin Type System</a>
 
-* **Type System** - Set of rules and principles that specify how types are defined and behavior.
+* **Type System** - Set of rules and principles that specify how types are defined and behave.
 * **Types** are defined through **Classes** or **Interfaces**
   * On JVM types are defined through Classes.
 * Classes have **Members**.
@@ -87,13 +87,14 @@
 
 ## <a name="aula-04">Lesson 04 -  Programming with Metadata</a>
 
-* Using Java disassemble tool: `javap -c ...`
-* Highlight **metadata** and intermediate representation (bytecode or IL)
-* Implicit definitions:
-  * default constructor: `<init>` (Java)
-  * call base constructir: `invokespecial Object."<init>"`
-* **dependencies**: Java `classpath`
-***
-* Kotlin Type System
 * **Reflection**  _object oriented_ API for _metadata_
+* Kotlin Reflection API (`kotlin.reflect`): `KClass`, `KCallable`, `KFunction`.
+* Java Reflection API (`java.lang.reflect`): `Class`, `Member`, `Method` and `Field`.
+***
+* `KClass` is representing a type in Kotlin, whereas `Class` is representing a type in JVM.
+* `KClass` `--- .java --->` `Class`
+* `Class` `---- .kotlin --->` `KClass`
+* `ClassLoader` and `URLClassLoader`
+* `loadClass(): Class`
+* `Closeable` interface and Kotlin extension `use()`
 

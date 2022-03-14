@@ -1,6 +1,6 @@
 # Languages and Managed Runtimes 2022 Summer
 
-* [Slack](https://join.slack.com/t/iselleiclae20-ixn9973/shared_invite/zt-14nnvnydj-BqhvEqKCUAZsn~_PGWFnoQ) - Join the channel of your classroom (e.g. #i42d-miguel)
+* [Slack](https://join.slack.com/t/iselleiclae20-ixn9973/shared_invite/zt-159c3trok-_OuuJj4jjQHzmX73F8JOpg) - Join the channel of your classroom (e.g. #i42d-miguel)
 * [Lessons](lessons)
 * [Evaluation _em português_](evaluation)
 * [Bibliography and Tools](bibliography)

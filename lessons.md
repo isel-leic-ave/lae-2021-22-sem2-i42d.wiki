@@ -103,7 +103,7 @@
 ## <a name="aula-05">Lesson 05 -  Programming with Metadata</a>
 
 * Inspecting functions trough Reflection API
-* `KFunction` properties: `name`, `type`, `parameters`
+* `KFunction` properties: `name`, `type`, `parameters` and `instanceParameter`.
 * `KFunction` `----->*` `KParameter`
 * `KParameter` property `kind`: `INSTANCE` versus `EXTENSION_RECEIVER`
 * `KParameter` property `isOptional`

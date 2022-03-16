@@ -50,8 +50,22 @@ followed by its properties and member functions.
 2. For each parameterless function it should present its invocation result through `call()`. For functions requiring a target instance (i.e. `this`) you should create an object with `createInstance()` of `KClass` and pass it to `call()`.
 
 
-***
+## Homework 04 - Kotlin Reflection, Logger (_15-3-2022_)
 
+Implement `logFunctions(target: Any)` of `Logger` of lesson 6, to print the result
+of parameterless functions calls on `target`.
+
+Notice, you should only call functions that are declared in the `target` class
+(i.e. not inherited) and without void (i.e. `Unit`) result.
+
+Your implementation should pass the unit test
+`testLogAccountPropertiesAndFunctions()`. Notice that for class `SavingsAccount`
+of unit tests, the logger output should include the result of the function call `monthlyInterest()`, and also `balance` and `annualInterestRate`
+properties, whose getters are also functions.
+
+
+
+***
 ***
 
 ## Homework ...  - Reflection

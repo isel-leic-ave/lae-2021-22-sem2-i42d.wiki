@@ -5,6 +5,9 @@
 * _14-03-2022_ - [Lesson 04 - Programming with Metadata](#aula-04)
 * _15-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
 * _15-03-2022_ - [Lesson 06 - Logger](#aula-06)
+* _21-03-2022_ - [Lesson 07 -  Logger and interface Getter](#aula-07)
+* _22-03-2022_ - Lesson 08 -  Lab 1 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _22-03-2022_ - Lesson 09 -  Lab 2 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
 
 ---
 
@@ -121,3 +124,12 @@
 * Decouple the _output_ into a `Printer` interface.
 * Implement `PrinterConsole` and `PrinterStringBuffer`.
 * `class Logger(val out: Printer = PrinterConsole())`
+
+## <a name="aula-07">Lesson 07 -  Logger and interface Getter</a>
+
+* Refactor _Logger_ to avoid `if`/`else` validation on `log()` execution.
+* Maintain _getters_ on `MutableMap<KClass<*>, List<Getter>>`
+* `interface Getter {fun readAndPrint(target: Any) }`
+* Distinct implementations: `createGetterProperties`, `createGetterFunctions`, ...
+
+<a href="https://yuml.me/edit/64c173ef"><img src="logger.svg"></a>

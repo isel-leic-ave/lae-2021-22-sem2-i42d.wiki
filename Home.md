@@ -14,7 +14,7 @@
 1. Programming with Type:
    * [Kotlin Type System](https://kotlinlang.org/spec/type-system.html)
    * [Kotlin Reflection API](https://kotlinlang.org/docs/reflection.html)
-   * [Annotations](https://kotlinlang.org/docs/annotations.html#java-annotations)
+   * [Annotations](https://kotlinlang.org/docs/annotations.html)
 1. Metaprogramming and Benchmarking:
    * JVM Type System;
    * [JMH](https://github.com/openjdk/jmh) - Java Microbenchmark Harness

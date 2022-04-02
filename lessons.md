@@ -8,6 +8,9 @@
 * _21-03-2022_ - [Lesson 07 -  Logger and interface Getter](#aula-07)
 * _22-03-2022_ - Lesson 08 -  Lab 1 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
 * _22-03-2022_ - Lesson 09 -  Lab 2 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _28-03-2022_ - [Lesson 10 - Annotations](#aula-10)
+* _29-03-2022_ - Lesson 11 -  Lab 3 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _29-03-2022_ - Lesson 12 -  Lab 4 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
 
 ---
 
@@ -133,3 +136,8 @@
 * Distinct implementations: `createGetterProperties`, `createGetterFunctions`, ...
 
 <a href="https://yuml.me/edit/64c173ef"><img src="logger.svg"></a>
+
+## <a name="aula-10">Lesson 10 -  Annotations</a>
+
+* [Annotations](https://kotlinlang.org/docs/annotations.html)
+<a href="http://yuml.me/preview/41876495"><img src="https://yuml.me/41876495.svg"></a>

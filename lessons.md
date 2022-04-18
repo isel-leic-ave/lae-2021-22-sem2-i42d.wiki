@@ -6,14 +6,15 @@
 * _15-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
 * _15-03-2022_ - [Lesson 06 - Logger](#aula-06)
 * _21-03-2022_ - [Lesson 07 -  Logger and interface Getter](#aula-07)
-* _22-03-2022_ - Lesson 08 -  Lab 1 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
-* _22-03-2022_ - Lesson 09 -  Lab 2 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _22-03-2022_ - Lesson 08 - Lab 1 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _22-03-2022_ - Lesson 09 - Lab 2 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
 * _28-03-2022_ - [Lesson 10 - Annotations](#aula-10)
-* _29-03-2022_ - Lesson 11 -  Lab 3 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
-* _29-03-2022_ - Lesson 12 -  Lab 4 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
-* _04-04-2022_ - [Lesson 13 -  Reflection Exercises](#aula-13)
-* _05-04-2022_ - Lesson 14 -  Lab 5 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
-* _05-04-2022_ - Lesson 15 -  Lab 6 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _29-03-2022_ - Lesson 11 - Lab 3 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _29-03-2022_ - Lesson 12 - Lab 4 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _04-04-2022_ - [Lesson 13 - Reflection Exercises](#aula-13)
+* _05-04-2022_ - Lesson 14 - Lab 5 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _05-04-2022_ - Lesson 15 - Lab 6 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
+* _19-04-2022_ - Lesson 16 - Dynamic code E.g. JavaPoet
 
 ---
 
@@ -239,3 +240,9 @@ assertTrue { cmp.compare(p4, p5) < 0 } // 11000 is < 17000
 </td>
 </tr>
 </table>
+
+## <a name="aula-16">Lesson 16 - Dynamic code E.g. JavaPoet</a>
+
+* JavaPoet API
+
+<a href="http://yuml.me/edit/80894579"><img src="javapoet.svg"></a>

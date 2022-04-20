@@ -246,3 +246,5 @@ assertTrue { cmp.compare(p4, p5) < 0 } // 11000 is < 17000
 * JavaPoet API
 
 <a href="http://yuml.me/edit/80894579"><img src="javapoet.svg"></a>
+
+<a href="isel-LAE-2022-week6-meta-programming.pdf"><img src="isel-LAE-2022-week6-meta-programming.gif"></a>

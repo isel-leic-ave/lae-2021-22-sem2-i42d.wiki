@@ -14,8 +14,8 @@
 * _04-04-2022_ - [Lesson 13 - Reflection Exercises](#aula-13)
 * _05-04-2022_ - Lesson 14 - Lab 5 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
 * _05-04-2022_ - Lesson 15 - Lab 6 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
-* _19-04-2022_ - Lesson 16 - Dynamic code E.g. JavaPoet
-* _19-04-2022_ - Lesson 17 - `LoggerDynamic`
+* _19-04-2022_ - [Lesson 16 - Dynamic code E.g. JavaPoet](#aula-16)
+* _19-04-2022_ - [Lesson 17 - `LoggerDynamic`](#aula-17)
 
 ---
 

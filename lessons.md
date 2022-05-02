@@ -16,6 +16,10 @@
 * _05-04-2022_ - Lesson 15 - Lab 6 - [workout 1 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part1-reflection.md)
 * _19-04-2022_ - [Lesson 16 - Dynamic code E.g. JavaPoet](#aula-16)
 * _19-04-2022_ - [Lesson 17 - `LoggerDynamic`](#aula-17)
+* _26-04-2022_ - Lesson 14 -  Lab 1 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
+* _26-04-2022_ - Lesson 15 -  Lab 2 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
+* _02-05-2022_ - [Lesson 20 - `LoggerDynamic`](#aula-20)
+
 
 ---
 
@@ -260,3 +264,47 @@ assertTrue { cmp.compare(p4, p5) < 0 } // 11000 is < 17000
   property `prop`.
 ***
 [**Homework 5**](homework#homework-05---loggerdynamic-20-4-2022)
+
+
+## <a name="aula-20">Lesson 20 - `LoggerDynamic`</a>
+
+* Finishing `buildGetterProperty()` and `buildGetterFunc()`.
+* Finishing `LoggerDynamic` and unit tests.
+***
+* Benchmark - assess the relative performance
+* Benchmark **!=** Unit Tests
+* Minimize side effects: 
+  - Garbage Collector may degrade performance => Run several iterations and discard most divergent results.
+  - Optimizations may improve performance => Include warm-up.
+  - Avoid IO 
+  - Avoid extra tools such as IDE (e.g. InteliJ), gradle, or other => run directly on VM (e.g. `java`)
+* JMH - Java Microbenchmark Harness.
+* Benchmark tests annotated with `@Benchmark`.
+* [JMH Gradle Plugin](https://github.com/melix/jmh-gradle-plugin)
+* `gradlew jmhJar`
+* `java -jar <path to JAR> -f 1 -wi 4 -i 4 -w 2 - r 2 -tu ms`:
+  * `-f` - forks
+  * `-wi` - warm-up iterations
+  * `-i` - iterations
+  * `-w` - each warm-up iteration duration
+  * `-r` - each iteration duration
+  * `-tu` - time unit
+```
+Benchmark                            Mode   Cnt     Score     Error   Units
+benchLogSavingsAccountViaDynamic     thrpt    4  8511,015   254,220  ops/ms
+benchLogSavingsAccountViaReflection  thrpt    4  4823,931   160,847  ops/ms
+```
+***
+* Analyze bytecodes of `Getter` regarding `Object v = ((SavingsAccount) target).getBalance();`
+* Equivalent to:
+```java
+long bal = ((SavingsAccount) target).getBalance();
+Object v = bal; // IMPLICIT call to Long.valueOf(long)
+```
+* Primitive `<versus>` Reference types
+* `int`, `long`, `double`, ... `<versus>` `Integer`, `Long`, `Double`, ...
+* Local values in Stack `<versus>` Values in Heap.
+* [_Autoboxing_](https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html) is the automatic conversion that the Java compiler makes between the primitive types and their corresponding object wrapper classes.
+* _unboxing_ - converting an object of a wrapper type (e.g. `Integer`) to its corresponding primitive (`int`) value is called .
+***
+[**Homework 6**](https://github.com/isel-leic-ave/lae-2021-22-sem2-i42d/wiki/homework#homework-06---exemplo-bytecodes-do-readandprint-2-5-2022)

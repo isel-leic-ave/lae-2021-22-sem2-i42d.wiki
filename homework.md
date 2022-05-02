@@ -63,7 +63,6 @@ Your implementation should pass the unit test
 of unit tests, the logger output should include the result of the function call `monthlyInterest()`, and also `balance` and `annualInterestRate`
 properties, whose getters are also functions.
 
-
 ## Homework 05 - `LoggerDynamic` (_20-4-2022_)
 
 Complete the implementation of `buildGetterProperty(klass: KClass<*>, prop: KProperty<*>)` that satisfies the unit test `DynamicLoggerTest.kt`: 
@@ -80,4 +79,22 @@ Complete the implementation of `buildGetterProperty(klass: KClass<*>, prop: KPro
   getterBalance.readAndPrint(SavingsAccount(2733, 2.5))
   assertEquals("balance = 2733,", out.buffer.toString())
 }
+```
+
+## Homework 06 - Exemplo bytecodes do readAndPrint() (_2-5-2022_)
+
+```
+public void readAndPrint(java.lang.Object);
+    Code:
+        aload_1
+        checkcast     #3       // class pt/isel/SavingsAccount
+        invokevirtual #4       // Method pt/isel/SavingsAccount.getBalance:()J
+        invokestatic  #5       // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+        astore_2
+        aload_0
+        getfield      #2       // Field out:Lpt/isel/Printer;
+        aload_2
+        invokedynamic #6,  0   // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/Object;)Ljava/lang/String;
+        invokeinterface #7,  2 // InterfaceMethod pt/isel/Printer.print:(Ljava/lang/Object;)V
+        return
 ```

@@ -19,7 +19,9 @@
 * _26-04-2022_ - Lesson 14 -  Lab 1 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
 * _26-04-2022_ - Lesson 15 -  Lab 2 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
 * _02-05-2022_ - [Lesson 20 - `LoggerDynamic`](#aula-20)
-
+* _03-05-2022_ - Lesson 21 -  Lab 3 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
+* _03-05-2022_ - Lesson 22 -  Lab 4 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
+* _09-05-2022_ - [Lesson 23 - Types and Objects at runtime](#aula-23)
 
 ---
 
@@ -282,7 +284,7 @@ assertTrue { cmp.compare(p4, p5) < 0 } // 11000 is < 17000
 * Benchmark tests annotated with `@Benchmark`.
 * [JMH Gradle Plugin](https://github.com/melix/jmh-gradle-plugin)
 * `gradlew jmhJar`
-* `java -jar <path to JAR> -f 1 -wi 4 -i 4 -w 2 - r 2 -tu ms`:
+* `java -jar <path to JAR> -f 1 -wi 4 -i 4 -w 2 -r 2 -tu ms`:
   * `-f` - forks
   * `-wi` - warm-up iterations
   * `-i` - iterations
@@ -308,3 +310,36 @@ Object v = bal; // IMPLICIT call to Long.valueOf(long)
 * _unboxing_ - converting an object of a wrapper type (e.g. `Integer`) to its corresponding primitive (`int`) value is called .
 ***
 [**Homework 6**](https://github.com/isel-leic-ave/lae-2021-22-sem2-i42d/wiki/homework#homework-06---exemplo-bytecodes-do-readandprint-2-5-2022)
+
+## <a name="aula-23">Lesson 23 - Types and Objects at runtime</a>
+
+* Categories of Types: **Reference Types** (e.g. `class`, `interface`,...) and **Value Types** (e.g. Primitive types, e.g. Java `int`, `long`, `double`,...)
+* Values \<_versus_\> Objects (in Heap);
+* Local variables managed on stack \<_versus_\> Objects managed on Heap by _Garbage Collector_
+* Unreachable objects are candidates for _Garbage Collector_
+* Object's **layout** and _header_;
+* **Reference Types** are _instantiated_ in bytecodes with:
+  * `new` - _Allocates_ storage on Heap, initializes space and the object's header, and returns the reference to newbie object.
+  * `invokespecial` - Call to class `<init>` method.
+* Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecodes:
+```
+new           #8   // class Student
+dup                /7/ duplicates the value on top of the stack
+...                // One load (push) for each argument of <init> (constructor)
+invokespecial #14  // Method Student."<init>"
+```
+* _Casting_ between reference types: 
+  * upcasting in bytecodes it is only copy of references, e.g. `aload_0` and `astore_1`
+  * downcasting includes `checkcast` bytecode
+* `checkcast` checks for compatibility (i.e. same type or subtype).
+* `checkcast` throws `ClassCastException` on unsuccess, otherwise leaves the object's
+reference on top of the stack.
+* Primitive Type `->` Reference: _boxing_ through `<Wrapper Type>.valueOf(primitive)`
+  * e.g. `fun boxing(nr: Int) : Any { return nr }`
+* Reference Type `->` Primitive: _unboxing_ through `<Wrapper>.<primitive>Value()`
+  * e.g. `fun unboxing(nr: Int?) : Int { return nr ?: throw Exception("Null not supported for primitive Int!") }`
+
+|Types|Java|Kotlin|
+|----|----|---|
+|Primitive|`int`, `long`, `double`, ...| `Int`, `Long`, `Double`, ...|
+|Reference|`Integer`, `Long`, `double`, ...| `Int?`, `Long?`, `Double?`, ...|

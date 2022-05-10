@@ -22,6 +22,8 @@
 * _03-05-2022_ - Lesson 21 -  Lab 3 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
 * _03-05-2022_ - Lesson 22 -  Lab 4 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
 * _09-05-2022_ - [Lesson 23 - Types and Objects at runtime](#aula-23)
+* _10-05-2022_ - [Lesson 24 - Optimizing `LoggerDynamic` to avoid boxing](#aula-24)
+* _10-05-2022_ - Lesson 25 -  Lab 5 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
 
 ---
 
@@ -316,11 +318,13 @@ Object v = bal; // IMPLICIT call to Long.valueOf(long)
 * Categories of Types: **Reference Types** (e.g. `class`, `interface`,...) and **Value Types** (e.g. Primitive types, e.g. Java `int`, `long`, `double`,...)
 * Values \<_versus_\> Objects (in Heap);
 * Local variables managed on stack \<_versus_\> Objects managed on Heap by _Garbage Collector_
-* Unreachable objects are candidates for _Garbage Collector_
-* Object's **layout** and _header_;
+  * _Stack frame_ on function's execution => cleaned on function completion, including local variables.
+  * Unreachable objects are candidates for _Garbage Collector_
+* Object's **layout** and _header_ (containing type information):
+  * _header_ is useful for operations such as `obj::class` (`<=>` `obj.getClass()` in Java)
 * **Reference Types** are _instantiated_ in bytecodes with:
   * `new` - _Allocates_ storage on Heap, initializes space and the object's header, and returns the reference to newbie object.
-  * `invokespecial` - Call to class `<init>` method.
+  * `invokespecial` - Call to class `<init>` method (corresponding to constructor).
 * Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecodes:
 ```
 new           #8   // class Student
@@ -334,6 +338,12 @@ invokespecial #14  // Method Student."<init>"
 * `checkcast` checks for compatibility (i.e. same type or subtype).
 * `checkcast` throws `ClassCastException` on unsuccess, otherwise leaves the object's
 reference on top of the stack.
+***
+* Primitive `<->` Reference: _boxing_ or _unboxing_:
+  * There is no specific JVM bytecode for these conversions.
+  * Supported in JVM through auxiliary functions (i.e. `valueOf()` and `<type>Value()`)
+    of _Wrapper_ classes.
+  * E.g. in .Net the IL language (`<=>` bytecodes) there are opcodes for `box` and `unbox`.
 * Primitive Type `->` Reference: _boxing_ through `<Wrapper Type>.valueOf(primitive)`
   * e.g. `fun boxing(nr: Int) : Any { return nr }`
 * Reference Type `->` Primitive: _unboxing_ through `<Wrapper>.<primitive>Value()`
@@ -343,3 +353,29 @@ reference on top of the stack.
 |----|----|---|
 |Primitive|`int`, `long`, `double`, ...| `Int`, `Long`, `Double`, ...|
 |Reference|`Integer`, `Long`, `double`, ...| `Int?`, `Long?`, `Double?`, ...|
+
+## <a name="aula-24">Lesson 24 - Optimizing `LoggerDynamic` to avoid boxing</a>
+
+```java
+Object v = ((SavingsAccount) target).getBalance(); // boxing: Integer.valueOf(...)
+out.print("balance = " + v + ")");
+```
+* 1st approach - replace `Object` by `int`
+```java
+int v = ((SavingsAccount) target).getBalance();
+out.print("balance = " + v + ")");
+```
+* Yet, the second statement still requires _boxing_ `v`.
+* 2nd approach - overload `print(<primitive>)` for each primitive type:
+```java
+int v = ((SavingsAccount) target).getBalance();
+out.print("balance = "); // invoke Printer::print(String)
+out.print(v);            // invoke Printer::print(int)
+out.print(")");          // invoke Printer::print(String)
+```
+* Speedup from 2x to 3x on `LoggerDynamic` for domain objects with primitive fields:
+```
+Benchmark                            Mode   Cnt     Score     Error   Units
+benchLogSavingsAccountViaDynamic     thrpt    4  15069,625  7535,855  ops/ms
+benchLogSavingsAccountViaReflection  thrpt    4   4705,736   753,258  ops/ms
+```

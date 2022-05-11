@@ -315,7 +315,9 @@ Object v = bal; // IMPLICIT call to Long.valueOf(long)
 
 ## <a name="aula-23">Lesson 23 - Types and Objects at runtime</a>
 
-* Categories of Types: **Reference Types** (e.g. `class`, `interface`,...) and **Value Types** (e.g. Primitive types, e.g. Java `int`, `long`, `double`,...)
+* Categories of Types: 
+  * **Value Types** (e.g. Primitive types, e.g. Java `int`, `long`, `double`,...)
+  * **Reference Types** (e.g. `class`, `interface`,...)
 * Values \<_versus_\> Objects (in Heap);
 * Local variables managed on stack \<_versus_\> Objects managed on Heap by _Garbage Collector_
   * _Stack frame_ on function's execution => cleaned on function completion, including local variables.
@@ -328,12 +330,12 @@ Object v = bal; // IMPLICIT call to Long.valueOf(long)
 * Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecodes:
 ```
 new           #8   // class Student
-dup                /7/ duplicates the value on top of the stack
-...                // One load (push) for each argument of <init> (constructor)
+dup                // duplicates the value on top of the stack
+...                // One load (push) for each parameter of <init> (constructor)
 invokespecial #14  // Method Student."<init>"
 ```
 * _Casting_ between reference types: 
-  * upcasting in bytecodes it is only copy of references, e.g. `aload_0` and `astore_1`
+  * upcasting in bytecodes it is only copying references, e.g. `aload_0` and `astore_1`
   * downcasting includes `checkcast` bytecode
 * `checkcast` checks for compatibility (i.e. same type or subtype).
 * `checkcast` throws `ClassCastException` on unsuccess, otherwise leaves the object's
@@ -352,7 +354,7 @@ reference on top of the stack.
 |Types|Java|Kotlin|
 |----|----|---|
 |Primitive|`int`, `long`, `double`, ...| `Int`, `Long`, `Double`, ...|
-|Reference|`Integer`, `Long`, `double`, ...| `Int?`, `Long?`, `Double?`, ...|
+|Reference|`Integer`, `Long`, `Double`, ...| `Int?`, `Long?`, `Double?`, ...|
 
 ## <a name="aula-24">Lesson 24 - Optimizing `LoggerDynamic` to avoid boxing</a>
 

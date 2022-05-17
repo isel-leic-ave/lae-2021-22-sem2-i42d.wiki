@@ -388,13 +388,13 @@ benchLogSavingsAccountViaReflection  thrpt    4   4705,736   753,258  ops/ms
 * [**Collection Pipeline**](https://martinfowler.com/articles/collection-pipeline/) -
   "_organize some computation as a sequence of operations which compose by taking
   a collection as output of one operation and feeding it into the next._"
-  * e.g. **method chaining**: `sudents.filter(...).map(...).distinct(...)`
-  * e.g. **nested function**: `distinct( map (... filter (...)))`
+  * e.g. **method chaining**: `sudents.filter(...).map(...).distinct(...).count()`
+  * e.g. **nested function**: `count(distinct( map (... filter (...))))`
 * Collection pipeline: 
   * `Data Source` `-->` `Intermediate Operation*` `-->` `Terminal Operation`
   * May have many _intermediate operations_.
   * After the _terminal operation_ we cannot chain any  intermediate operation.
-* Similarities to SQL for relational data, e.g. `SELECT DISTINCT ... FROM ... WHERE ...`
+* Similarities to SQL for relational data, e.g. `SELECT COUNT (DISTINCT ...) FROM ... WHERE ...`
 * Distinguishing between: 
   * General-purpose language, e.g. Kotlin, Java C#,
   * Domain-specific languages, e.g. SQL, Linq, Jetpack Compose,

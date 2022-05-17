@@ -24,6 +24,7 @@
 * _09-05-2022_ - [Lesson 23 - Types and Objects at runtime](#aula-23)
 * _10-05-2022_ - [Lesson 24 - Optimizing `LoggerDynamic` to avoid boxing](#aula-24)
 * _10-05-2022_ - Lesson 25 -  Lab 5 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
+* _16-05-2022_ - [Lesson 26 - Sequences, `Iterable` and Generics](#aula-26)
 
 ---
 
@@ -380,4 +381,62 @@ out.print(")");          // invoke Printer::print(String)
 Benchmark                            Mode   Cnt     Score     Error   Units
 benchLogSavingsAccountViaDynamic     thrpt    4  15069,625  7535,855  ops/ms
 benchLogSavingsAccountViaReflection  thrpt    4   4705,736   753,258  ops/ms
+```
+
+## <a name="aula-26">Lesson 26 - Sequences, `Iterable` and Generics</a>
+
+* [**Collection Pipeline**](https://martinfowler.com/articles/collection-pipeline/) -
+  "_organize some computation as a sequence of operations which compose by taking
+  a collection as output of one operation and feeding it into the next._"
+  * e.g. **method chaining**: `sudents.filter(...).map(...).distinct(...)`
+  * e.g. **nested function**: `distinct( map (... filter (...)))`
+* Collection pipeline: 
+  * `Data Source` `-->` `Intermediate Operation*` `-->` `Terminal Operation`
+  * May have many _intermediate operations_.
+  * After the _terminal operation_ we cannot chain any  intermediate operation.
+* Similarities to SQL for relational data, e.g. `SELECT DISTINCT ... FROM ... WHERE ...`
+* Distinguishing between: 
+  * General-purpose language, e.g. Kotlin, Java C#,
+  * Domain-specific languages, e.g. SQL, Linq, Jetpack Compose,
+***
+* **Query Example**: `From a students listing select the first surname starting with letter A of a student with number greater than 47000`.
+* Divide and reorder requirements:
+  * `From a students listing...` - _data source_
+  * `... of a student with number greater than 47000` - - _intermediate operation_
+  * `... surname ...` - _intermediate operation_
+  * `... starting with letter A... ` - - _intermediate operation_
+  * `... select the first...` - _terminal operation_
+* One operation for each requirement:
+```kotlin
+File(…).readLines().parseCsv()  // List<Map<String, String>>
+  .convertToStudent()           // List<Student>
+  .whereNrGreaterThan(47000)    // List<Student>
+  .convertToSurname()           // List<String>
+  .whereStartsWith(“A”)         // List<String>
+  .iterator().next()            // Select first occurence
+```
+* **Approach 1** problems:
+  1. Eager processing overhead => traverses all elements regardless the number of selected items (i.e. first occurrence in this example).
+  2. GC overhead => each intermediate operation stores all elements in an auxiliary `List` that is candidate for GC after operation's completion.
+  3. Repeated code between `convert...` and `where...`
+  4. Mixing _Domain_ and _Utility_ features
+* **Approach 2** - implement generic methods `convert` and `where`:
+  * `fun <T, R> Iterable<T>.convert(transform: (T) -> R): Iterable<R>`
+  * `fun <T> Iterable<T>.where(predicate: (T) -> Boolean): Iterable<T>`
+* Eager implementation of `select` similar to `mapTo` of Collections Extensions:
+```kotlin
+fun <T, R, C : MutableCollection<in R>> Iterable<T>.mapTo(destination: C, transform: (T) -> R): C {
+    for (item in this)
+        destination.add(transform(item))
+    return destination
+}
+```
+* Eager implementation of `filter` similar to `filterTo` of Collections Extensions:
+```kotlin
+public inline fun <T, C : MutableCollection<in T>> Iterable<T>.filterTo(destination: C, predicate: (T) -> Boolean): C {
+    for (element in this)
+        if (predicate(element))
+           destination.add(element)
+    return destination
+}
 ```

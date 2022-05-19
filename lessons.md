@@ -25,6 +25,8 @@
 * _10-05-2022_ - [Lesson 24 - Optimizing `LoggerDynamic` to avoid boxing](#aula-24)
 * _10-05-2022_ - Lesson 25 -  Lab 5 - [workout 2 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part2-dynamic.md)
 * _16-05-2022_ - [Lesson 26 - Sequences, `Iterable` and Generics](#aula-26)
+* _17-05-2022_ - [Lesson 27 - Inline functions and Reified type parameters](#aula-27)
+* _17-05-2022_ - [Lesson 28 - `Iterable<T>` lazy implementation and Sequence `yield`](#aula-28)
 
 ---
 
@@ -440,3 +442,32 @@ public inline fun <T, C : MutableCollection<in T>> Iterable<T>.filterTo(destinat
     return destination
 }
 ```
+***
+* Slides [isel-LAE-2022-week9-sequences.pdf](isel-LAE-2022-week9-sequences.pdf)
+
+## <a name="aula-27">Lesson 27 - Inline functions and Reified type parameters</a>
+
+* **Approach 3** - Implement a generic auxiliary `toObject()`:
+  * `fun <T : Any>  Map<String, String>.toObject(destination: KClass<T>) : T`
+  * that replaces the use of `fun Map<String, String>.toStudent() : Student`
+* _Type Erasure_:
+  * Replace all type parameters in generic types with their bounds or `Object`
+  * Insert type casts (i.e. bytecode `checkcast`) if necessary to preserve type safety.
+* _Type Erasure_ and the need of parameter `destination: KClass<T>`
+* Inline functions and [Reified type parameters](https://kotlinlang.org/docs/inline-functions.html#reified-type-parameters)
+  to allow the use of `T::class`
+
+## <a name="aula-27">Lesson 28 - `Iterable<T>` lazy implementation and Sequence `yield`</a>
+
+* **Approach 4** -`Iterable<T>` lazy implementation of `convertLazy` and `filterLazy`
+* Comparing the number of calls to `transform` between an _eager_ and _lazy_ pipeline.
+* **Approach 5** - [sequence](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.sequences/sequence.html) builder that lazily yields values one by one.
+```kotlin
+fun <T, R> Sequence<T>.convert(transform: (T) -> R) = sequence {
+    for (item in this@convert) {
+        yield(transform(item))
+    }
+}
+```
+***
+* Slides [isel-LAE-2022-week9-sequences.pdf](isel-LAE-2022-week9-sequences.pdf)

@@ -98,3 +98,28 @@ public void readAndPrint(java.lang.Object);
         invokeinterface #7,  2 // InterfaceMethod pt/isel/Printer.print:(Ljava/lang/Object;)V
         return
 ```
+
+## Homework 07 - Lazy sequence operation `concat()` (_19-5-2022_)
+
+Given the eager implementation of `concat()`, implement a new extension
+function:
+
+1. `concatLazy()` that returns a lazy implementation of `Iterable<T>`
+
+2. `concat()` that returns a lazy implementation of `Sequence<T>` taking
+   advantage of the auxiliary kotlin function
+   [`sequence`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.sequences/sequence.html)
+
+[Example of a unit test using `concat`](https://github.com/isel-leic-ave/lae-2021-22-sem2-i42d/blob/main/aula28-sequence-lazy-and-yield/src/test/kotlin/pt/isel/Queries2Test.kt#L41)
+
+```kotlin
+/**
+ * Eager implementation of concat for Iterable sequences.
+ */
+fun <T> Iterable<T>.concat(other: Iterable<T>): Iterable<T> {
+    val res = mutableListOf<T>()
+    for (item in this) { res.add(item) }
+    for (item in other) { res.add(item) }
+    return res
+}
+```

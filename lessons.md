@@ -31,6 +31,11 @@
 * _24-05-2022_ - Lesson 30 -  Lab 1 - [workout 3 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part3-sequences-and-generics.md)
 * _24-05-2022_ - Lesson 31 -  Lab 2 - [workout 3 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part3-sequences-and-generics.md)
 * _30-05-2022_ - [Lesson 32 - Garbage Collection, `AutoCloseable` and `Cleaner`](#aula-32)
+* _31-05-2022_ - Lesson 33 -  Lab 3 - [workout 3 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part3-sequences-and-generics.md)
+* _31-05-2022_ - Lesson 34 -  Lab 4 - [workout 3 Jsonaif](https://github.com/isel-leic-ave/jsonaif/blob/main/assignments/jsonaif-part3-sequences-and-generics.md)
+* _06-06-2022_ - Lesson 35 - `Cleaner`
+* _07-06-2022_ - Lesson 36 - Exercícios
+* _07-06-2022_ - Lesson 37 - Exercícios
 
 ---
 
@@ -530,5 +535,13 @@ Collection_](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc0
 * [Kotlin `use{}` extension](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/use.html)
 ***
 * [`Cleaner`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/Cleaner.html) - manage cleaning actions.
+*  Explicitly invoke the `clean()` method when the object is closed or no longer needed.
+*  If the `close()` method is not called, the cleaning action is called by the `Cleaner`.
+
+## <a name="aula-35">Lesson 35 - `Cleaner`</a>
+
+* [`Cleaner`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/Cleaner.html) - manage cleaning actions.
+   * `public Cleanable register(Object obj, Runnable action)` - Registers an object and a cleaning action, i.e. `Runnable`
+   * `Cleanable` has a single method `clean()` that runs the cleaning action and unregisters the cleanable.
 *  Explicitly invoke the `clean()` method when the object is closed or no longer needed.
 *  If the `close()` method is not called, the cleaning action is called by the `Cleaner`.

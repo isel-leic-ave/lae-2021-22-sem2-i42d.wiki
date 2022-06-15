@@ -36,6 +36,8 @@
 * _06-06-2022_ - [Lesson 35 - `Cleaner`](#aula-35)
 * _07-06-2022_ - Lesson 36 - Exercícios
 * _07-06-2022_ - Lesson 37 - Exercícios
+* _14-06-2022_ - Lesson 38 - Exercícios
+* _14-06-2022_ - Lesson 39 - Exercícios
 
 ---
 
